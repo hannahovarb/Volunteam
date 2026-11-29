@@ -149,7 +149,7 @@ This is a course project, but feedback is welcome.
 
 ## 📄 License
 
-_ This project is for academic purposes._
+_This project is for academic purposes._
 
 ---
 
