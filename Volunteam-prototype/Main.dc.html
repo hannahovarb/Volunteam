@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Volunteam coordinator app</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>html,body{margin:0;height:100%;background:#F6F7F4}button{font-family:inherit;cursor:pointer}#dc-root,#dc-root>.sc-host{height:100%;min-height:100%}</style>
+</helmet>
+<div style="display:flex;height:100%;min-height:100vh;overflow:hidden;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;background:#F6F7F4;color:#14231C">
+<nav style="flex:0 0 232px;box-sizing:border-box;background:#0E3B32;padding:24px 16px;display:flex;flex-direction:column;gap:6px">
+<div style="background:#fff;border-radius:10px;padding:8px 10px"><img src="./assets/d5e99c295ee8eb0b0a559f94e7e48937.png" alt="Volunteam, a BHK Inc. company" style="display:block;width:100%;height:auto"></div>
+<div style="color:#CFE3DC;font-size:12px;padding:8px 8px 20px">Coordinator console</div>
+<sc-for list="{{navItems}}" as="n" hint-placeholder-count="4">
+<button onClick="{{n.go}}" style="{{n.style}}">{{n.label}}</button>
+</sc-for>
+</nav>
+<main style="flex:1;min-width:0;overflow:auto;padding:32px;box-sizing:border-box">
+<div style="max-width:1040px;width:100%;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<h1 style="margin:0;font-size:28px">{{title}}</h1>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div style="background:#14231C;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px">{{toast}}</div></sc-if>
+</div>
+
+<sc-if value="{{isDash}}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div style="background:#fff;border:1px solid #DDE3DC;border-radius:12px;padding:20px"><div style="font-size:13px;color:#4A5A52">{{s.l}}</div><div style="font-size:32px;font-weight:700;margin-top:6px">{{s.v}}</div></div>
+</sc-for>
+</div>
+<div style="background:#fff;border:1px solid #DDE3DC;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-weight:600">Needs attention</div>
+<sc-for list="{{attention}}" as="a" hint-placeholder-count="3">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #EEF1EC;padding-top:12px"><span style="font-size:15px">{{a.t}}</span><button onClick="{{a.go}}" style="min-height:44px;padding:0 16px;border:1px solid #0F7B6C;background:#fff;color:#0B5D50;border-radius:8px;font-weight:600;flex:0 0 auto">{{a.cta}}</button></div>
+</sc-for>
+</div>
+<div style="font-size:12px;color:#4A5A52">Sample data for this week’s roster. Counts update as you assign and notify.</div>
+</sc-if>
+
+<sc-if value="{{isVol}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:1 1 320px;background:#fff;border:1px solid #DDE3DC;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{vols}}" as="v" hint-placeholder-count="4">
+<button onClick="{{v.pick}}" style="{{v.style}}"><span style="width:40px;height:40px;border-radius:20px;background:#DCEBE5;color:#0B5D50;display:flex;align-items:center;justify-content:center;font-weight:700">{{v.init}}</span><span style="display:flex;flex-direction:column;align-items:flex-start"><span style="font-weight:600">{{v.name}}</span><span style="font-size:13px;color:#4A5A52">{{v.avail}}</span></span></button>
+</sc-for>
+</div>
+<div style="flex:2 1 400px;background:#fff;border:1px solid #DDE3DC;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:22px;font-weight:700">{{sel.name}}</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px"><span><b>{{sel.hours}}</b> hours logged</span><span><b>{{sel.exp}}</b> experience</span><span>Available: <b>{{sel.avail}}</b></span></div>
+<div style="font-size:13px;font-weight:600;color:#4A5A52">SKILLS</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{sel.skills}}" as="k" hint-placeholder-count="2"><span style="background:#E3F1EC;color:#0B5D50;padding:6px 12px;border-radius:16px;font-size:14px">{{k.t}}</span></sc-for></div>
+<div style="font-size:13px;font-weight:600;color:#4A5A52">CERTIFICATIONS</div>
+<div style="font-size:14px">{{sel.cert}}</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMatch}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #DDE3DC;border-radius:12px;padding:20px"><div style="font-weight:600">First Aid Lead · Community Fair</div><div style="font-size:14px;color:#4A5A52;margin-top:4px">Sat Dec 12 · 10:00–16:00 · Requires: First Aid certification, Saturday availability</div></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{cands}}" as="c" hint-placeholder-count="3">
+<div style="background:#fff;border:1px solid #DDE3DC;border-radius:12px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+<div style="flex:1 1 240px"><div style="font-weight:600">{{c.name}}</div><div style="font-size:13px;color:#4A5A52;margin-top:2px">{{c.why}}</div></div>
+<div style="font-size:20px;font-weight:700;min-width:64px">{{c.score}}</div>
+<button onClick="{{c.toggle}}" style="{{c.style}}">{{c.label}}</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isSched}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{shifts}}" as="h" hint-placeholder-count="4">
+<div style="background:#fff;border:1px solid #DDE3DC;border-radius:12px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+<div style="flex:1 1 260px"><div style="font-weight:600">{{h.name}}</div><div style="font-size:13px;color:#4A5A52;margin-top:2px">{{h.when}} · {{h.fill}}</div></div>
+<span style="{{h.badge}}">{{h.status}}</span>
+<sc-if value="{{h.canAct}}" hint-placeholder-val="{{ false }}"><button onClick="{{h.act}}" style="min-height:44px;padding:0 16px;border:1px solid #0F7B6C;background:#fff;color:#0B5D50;border-radius:8px;font-weight:600;flex:0 0 auto">{{h.cta}}</button></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  state = { screen: 'dash', sel: 'v1', assigned: {}, notified: {}, toast: '' };
+  flash(patch) {
+    clearTimeout(this._t);
+    const extra = typeof patch === 'string' ? {} : patch;
+    const toast = typeof patch === 'string' ? patch : patch.toast;
+    this.setState({ ...extra, toast });
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2800);
+  }
+  renderVals() {
+    const s = this.state, go = (screen) => () => this.setState({ screen });
+    const titles = { dash: 'Dashboard', vol: 'Volunteer profiles', match: 'Role matching', sched: 'Schedule' };
+    const navItems = [['dash','Dashboard'],['vol','Volunteers'],['match','Matching'],['sched','Schedule']].map(([id,label]) => ({
+      label, go: go(id),
+      style: 'min-height:44px;text-align:left;border:0;border-radius:8px;padding:0 12px;font-size:15px;font-weight:600;' + (s.screen===id ? 'background:#fff;color:#0E3B32' : 'background:transparent;color:#CFE3DC')
+    }));
+    const V = [
+      { id:'v1', name:'Amira Khan', init:'AK', avail:'Weekends', skills:['First aid','Spanish'], cert:'Standard First Aid & CPR', hours:42, exp:'3 yrs' },
+      { id:'v2', name:'Daniel Osei', init:'DO', avail:'Weekday evenings', skills:['Driving','Heavy lifting'], cert:'Class G licence', hours:18, exp:'1 yr' },
+      { id:'v3', name:'Priya Nair', init:'PN', avail:'Sat & Sun', skills:['Event setup','Cashier','First aid'], cert:'Emergency First Aid (expired)', hours:66, exp:'5 yrs' },
+      { id:'v4', name:'Lucas Tremblay', init:'LT', avail:'Weekdays', skills:['Tutoring','French'], cert:'Vulnerable sector check', hours:9, exp:'6 mo' }
+    ];
+    const sel = V.find(v => v.id === s.sel) || V[0];
+    const selOut = { ...sel, skills: sel.skills.map(t => ({ t })) };
+    const vols = V.map(v => ({ ...v, pick: () => this.setState({ sel: v.id }),
+      style: 'display:flex;gap:12px;align-items:center;min-height:56px;width:100%;text-align:left;border:0;border-radius:8px;padding:8px 12px;' + (sel.id===v.id ? 'background:#E3F1EC' : 'background:#fff') }));
+    const C = [
+      { id:'v1', name:'Amira Khan', score:'96%', why:'First aid certified · free Saturdays · 42 hrs' },
+      { id:'v3', name:'Priya Nair', score:'71%', why:'Certification expired · free Saturdays · 66 hrs' },
+      { id:'v2', name:'Daniel Osei', score:'48%', why:'No first aid skill · weekday evenings only' }
+    ];
+    const assignedId = Object.keys(s.assigned).find(id => s.assigned[id]) || '';
+    const cands = C.map(c => ({ ...c, label: assignedId===c.id ? 'Assigned ✓' : 'Assign',
+      style: 'min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;border:1px solid #0F7B6C;flex:0 0 auto;' + (assignedId===c.id ? 'background:#0F7B6C;color:#fff' : 'background:#fff;color:#0B5D50'),
+      toggle: () => {
+        const next = assignedId !== c.id;
+        const note = !next ? 'Assignment removed' : c.id==='v3' ? c.name + ' assigned · certification is expired' : c.name + ' notified of assignment';
+        this.flash({ assigned: next ? { [c.id]: true } : {}, toast: note });
+      } }));
+    const fairOn = !!assignedId;
+    const fairWho = (V.find(v => v.id === assignedId) || {}).name || '';
+    const coatDone = !!s.notified.s3;
+    const tutorDone = !!s.notified.s4;
+    const bad = { filled:'background:#E3F1EC;color:#0B5D50;', open:'background:#FDF0DC;color:#8A4B08;', rep:'background:#E6EAF8;color:#2B3A8C;' };
+    const bs = 'padding:6px 12px;border-radius:16px;font-size:13px;font-weight:600;white-space:nowrap;';
+    const raw = [
+      { id:'s1', name:'Food Bank Sorting', when:'Sat Dec 5 · 9:00–13:00', fill:'4 of 4 filled', k:'filled', status:'Filled' },
+      { id:'s2', name:'Community Fair: First Aid', when:'Sat Dec 12 · 10:00–16:00', fill: fairOn ? '1 of 1 filled · ' + fairWho : '0 of 1 filled', k: fairOn ? 'filled' : 'open', status: fairOn ? 'Filled' : 'Open', cta:'Find matches', go:'match' },
+      { id:'s3', name:'Winter Coat Drive: Driver', when:'Sun Dec 13 · 12:00–15:00', fill: coatDone ? '2 of 2 filled · waitlist notified' : '1 of 2 filled · 2 on waitlist', k: coatDone ? 'filled' : 'open', status: coatDone ? 'Filled' : 'Open', cta:'Notify waitlist', flash:'Reminders sent to the waitlist' },
+      { id:'s4', name:'Tutoring Night', when:'Wed Dec 9 · 18:00–20:00', fill: tutorDone ? '2 of 3 filled · cover requested' : '2 of 3 filled · cancellation', k:'rep', status: tutorDone ? 'Cover requested' : 'Replacement needed', cta: tutorDone ? '' : 'Find replacement', flash:'Lucas Tremblay was asked to cover Tutoring Night' }
+    ];
+    const shifts = raw.map(h => ({ ...h, badge: bs + bad[h.k], canAct: h.k !== 'filled' && !!h.cta,
+      act: () => { if (h.go) return this.setState({ screen: h.go }); this.flash({ notified: { ...s.notified, [h.id]: true }, toast: h.flash }); } }));
+    const attention = [
+      !fairOn && { t:'Community Fair needs a First Aid lead', cta:'Match volunteers', go: go('match') },
+      !tutorDone && { t:'Tutoring Night has a cancellation', cta:'Find replacement', go: go('sched') },
+      { t:"Priya Nair's certification has expired", cta:'View profile', go: () => this.setState({ screen:'vol', sel:'v3' }) }
+    ].filter(Boolean);
+    const openShifts = (!fairOn ? 1 : 0) + (!coatDone ? 1 : 0) + (!tutorDone ? 1 : 0);
+    const stats = [{l:'Active volunteers',v:'128'},{l:'Open shifts',v:String(openShifts)},{l:'Hours this month',v:'412'},{l:'Retention',v:'65%'}];
+    return { title: titles[s.screen], navItems, toast: s.toast, isDash: s.screen==='dash', isVol: s.screen==='vol', isMatch: s.screen==='match', isSched: s.screen==='sched', stats, attention, vols, sel: selOut, cands, shifts };
+  }
+}
+</script>
+</body>
+</html>
