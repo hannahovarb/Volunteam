@@ -119,9 +119,9 @@ volunteam/
 
 | Name | Role |
 |------|------|
-| Khaila Franco | _Role_ |
-| Ben Morgan | _Role_ |
-| Hannah Bravo | _Role_ |
+| Khaila Franco | Team Member |
+| Ben Morgan | Team Member |
+| Hannah Bravo | Team Member |
 
 **Course:** COMP 3059 Capstone
 **Instructor:** Professor Pourmajidi
@@ -143,7 +143,7 @@ This is a course project, but feedback is welcome.
 ## 📬 Contact
 
 - **Website:** [www.volunteam.ca](https://www.volunteam.ca)
-- **Email:** _your-team-email@volunteam.ca_
+- **Email:** _hello@volunteam.ca_
 
 ---
 
